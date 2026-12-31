@@ -1,0 +1,32 @@
+[
+  {
+    "id": "chunk_fee_main",
+    "document": "8.1 FEE AND CHARGES: All BE, BS & B. Arch except BS (CT) Rs. 51,930/-; BS (CT) Programmes Rs. 56,390/-.",
+    "metadata": {
+      "pdf_page": 100,
+      "printed_page": 93,
+      "section": "8.1 FEE AND CHARGES"
+    },
+    "embedding": [1.0, 0.0, 0.0]
+  },
+  {
+    "id": "chunk_merit",
+    "document": "4.4 MERIT: Merit Score = 40% (HSC-I/O-Level) + 60% Entry Test Score.",
+    "metadata": {
+      "pdf_page": 78,
+      "printed_page": 71,
+      "section": "4.4 MERIT"
+    },
+    "embedding": [0.0, 1.0, 0.0]
+  },
+  {
+    "id": "chunk_eligibility",
+    "document": "4.2 ELIGIBILITY CONDITIONS: Applicant should be domiciled in Sindh Province and have at least 60% marks in aggregate.",
+    "metadata": {
+      "pdf_page": 77,
+      "printed_page": 70,
+      "section": "4.2 ELIGIBILITY CONDITIONS"
+    },
+    "embedding": [0.0, 0.0, 1.0]
+  }
+]
