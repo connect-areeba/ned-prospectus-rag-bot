@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+from ned_assistant.bilingual.spelling import normalize_bilingual_spelling
+
 # Phrase & token mappings from Roman Urdu admission queries -> English prospectus vocabulary
 ROMAN_URDU_GLOSSARY: dict[str, str] = {
     "dakhla": "admission",
@@ -79,10 +81,11 @@ PROGRAM_SYNONYMS: dict[str, str] = {
 
 def expand_bilingual_query(query: str) -> str:
     """
-    Append canonical English prospectus terms for detected Roman Urdu phrases and
-    NED abbreviations without discarding the original query tokens.
+    Normalize Roman Urdu spelling variants and append canonical English prospectus terms
+    for detected Roman Urdu phrases and NED abbreviations without discarding original tokens.
     """
-    lowered = query.lower()
+    normalized_query = normalize_bilingual_spelling(query.strip())
+    lowered = normalized_query.lower()
     expansions: list[str] = []
 
     # Multi-word phrases first
@@ -106,6 +109,6 @@ def expand_bilingual_query(query: str) -> str:
                 seen_terms.add(val)
 
     if not expansions:
-        return query.strip()
+        return normalized_query
 
-    return f"{query.strip()} {' '.join(expansions)}"
+    return f"{normalized_query} {' '.join(expansions)}"
