@@ -112,7 +112,18 @@ Measured reproducibly against `eval/dataset.json` (**22 curated cases** covering
 | `baseline_dense_only` | 100.0% | 0.903 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 688.4 |
 | `upgraded_hybrid_rrf_rerank` | **100.0%** | **0.899** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | 499.7 |
 
-Full per-case results are saved in `eval/results/benchmark_summary.json` and `eval/results/benchmark_report.md`.
+### Held-Out Generalization Set (`eval/held_out_dataset.json`, 24 unseen cases)
+
+Evaluated via `python run_evaluation.py --held-out` without tuning glossary or reranker weights to these unseen cases (including Roman Urdu spelling variants like `feesein`, `daakhla`, `kaghazat`, `scholership`):
+
+| Configuration | Page Hit@5 | MRR@5 | Keyword Cov | EN Hit@5 | Roman Urdu Hit@5 | OOD Detect | Ambiguity Detect | Mean Latency (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `baseline_raw_bm25` | 76.2% | 0.652 | 83.3% | 80.0% | 66.7% | 0.0% | 0.0% | 10.5 |
+| `upgraded_bilingual_bm25_rerank` | **90.5%** | **0.684** | **92.9%** | 86.7% | **100.0%** | **100.0%** | **100.0%** | 11.1 |
+| `baseline_dense_only` | 95.2% | 0.740 | 95.2% | 93.3% | 100.0% | 100.0% | 100.0% | 731.7 |
+| `upgraded_hybrid_rrf_rerank` | **95.2%** | **0.857** | **100.0%** | **93.3%** | **100.0%** | **100.0%** | **100.0%** | 652.5 |
+
+Full per-case results are saved in `eval/results/benchmark_summary.json`, `eval/results/benchmark_report.md`, and `eval/results_held_out/benchmark_report.md`.
 
 ---
 
@@ -138,7 +149,17 @@ GitHub Actions CI (`.github/workflows/ci.yml`) automatically runs `ruff` linting
 
 ## Deployment Notes
 
-For free-tier deployment (e.g., Streamlit Community Cloud):
+### Option A — Streamlit Community Cloud (Free Tier)
 1. Push your verified branch and connect the repository in Streamlit Community Cloud.
 2. Set `GEMINI_API_KEY` (and optional `CHAT_MODEL`) in Streamlit Secrets — never commit `.env`.
 3. Run `python ingest.py --bm25-only` (or pre-populate `chroma_db/`) during startup if no persistent disk volume is attached.
+
+### Option B — Docker Container (Non-Root + Built-In Healthcheck)
+```bash
+docker build -t ned-admission-assistant .
+docker run -p 8501:8501 -e GEMINI_API_KEY="your_key" ned-admission-assistant
+```
+Verify readiness locally at any time with:
+```bash
+python -m ned_assistant.health
+```
