@@ -85,3 +85,4 @@ ned-prospectus-rag-bot/
   - Independent 24-case held-out evaluation dataset (`eval/held_out_dataset.json`) + benchmark reporting.
   - Startup health diagnostics (`ned_assistant.health`), UI accessibility enhancements, `.streamlit/config.toml`, and `Dockerfile`.
 - **Phase 12D — Final verification**: Complete test/lint/secret scan, dev vs held-out RAG comparison, desktop/mobile screenshots, and remote push.
+- **Maintenance & PR Preparation**: Governance/operations docs (`CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `docs/DEPLOYMENT.md`, `docs/EVALUATION.md`), non-intrusive regression test suites, GitHub PR/issue templates, `.editorconfig`, and commit-preserving PR creation (unmerged).

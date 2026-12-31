@@ -40,5 +40,6 @@ This file provides durable instructions and architectural conventions for AI age
    - Never tune glossary or reranker weights against `eval/held_out_dataset.json` — keep it strictly held-out for unbiased generalization checks.
    - Keep commits small, granular, verified, and formatted with Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`, `ci:`, `build:`, `perf:`).
    - Always use the local GitHub noreply email (`232432650+connect-areeba@users.noreply.github.com`) for commits in this repository to respect GitHub email privacy (`GH007`).
+   - Preserve individual commits when merging PRs (use **Create a merge commit** or **Rebase and merge**, never squash).
 6. **Context Persistence**:
    - After every phase, update `CONTEXT.md`, `PLAN.md`, and (when durable rules change) `AGENTS.md` with completed tasks, commit hashes, test results, and remaining work.
