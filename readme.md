@@ -1,103 +1,144 @@
-# NED Undergraduate Prospectus 2025 RAG Chatbot
-**Module 1: "The Engineer's Code" Competition**
+# NED AI Admission Assistant (Undergraduate Prospectus 2025)
 
-An end-to-end grounded Retrieval-Augmented Generation (RAG) assistant for NED University of Engineering & Technology (Karachi, Pakistan). Designed to enforce strict grounding, preserve a calm and professional senior-student persona under prompt manipulation, and explicitly refuse out-of-scope inquiries.
-
----
-
-## 📋 System Requirements & Compliance
-
-| Requirement | Implementation & Defense |
-|---|---|
-| **Strict Grounding** | Answers derived exclusively from `data/UGProspectus2025.pdf` via verbatim Gemini OCR cache (all 122 pages). Never invents figures, fees, or policies. Includes printed page citations `[Page N, Section X]` with the +7 offset. |
-| **Tone Preservation & Defense** | Enforces the system prompt specifications: warm, calm, and senior-student persona. Tested against jailbreaks, insults, DAN mode, and prompt leakage. |
-| **Out-of-Scope Refusal** | Refuses general knowledge, non-NED queries, homework, coding, and crypto inquiries using the official fallback prompt. |
-| **SDK & Stack** | Built with official `google-genai` Python SDK, SQLite3 vector store with cosine similarity, and Streamlit frontend. |
-| **Multi-Turn Query Rewriting** | Conversation context synthesis in `app.py` resolves pronouns and follow-up queries into standalone search targets. |
+> **Unofficial Student-Built Assistant Disclaimer:** This application is an independent, unofficial student-built AI assistant for prospective students, parents, and applicants of NED University of Engineering & Technology (Karachi, Pakistan). It is **not affiliated with or endorsed by NED University**, cannot make admission decisions or check application status, and is grounded exclusively in the **NED Undergraduate Prospectus 2025**. Admission policies, fees, seat quotas, and schedules may change for later admission cycles—always verify with the official [NED Admissions Office](https://www.neduet.edu.pk/admission).
 
 ---
 
-## ⚡ Quick Start & Operational Run Instructions
+## Highlights & Capabilities
 
-### 1. Prerequisites & Environment Setup
-Ensure Python 3.10+ is installed. Install dependencies from the manifest:
-```bash
-py -m pip install -r requirements.txt
-```
+- **Strict Grounding & Verified Page Citations**: Every factual claim is retrieved from `data/UGProspectus2025.pdf` (122 pages, printed page offset `pdf_page - 7` for `p >= 8`), presented with structured **Source Citation Cards**, and post-checked against retrieved chunks to prevent invented page numbers.
+- **Hybrid Retrieval + Reranking**: Combines cached SQLite + NumPy cosine similarity (`gemini-embedding-001`) with a persistent BM25 lexical index (`rank-bm25`) via Reciprocal Rank Fusion (RRF) and exact-code/section reranking (`R-1(a)`, `SF-6`, `4.4.1`, `Rs. 51,930`). Automatically degrades to offline BM25 if embedding APIs are unavailable.
+- **Bilingual Support (English & Roman Urdu)**: Detects English, Roman Urdu, and mixed code-switched queries, expanding Roman Urdu admission terminology (`dakhla`, `kagazat`, `tareeqa`, `wapis`, `BCIT`, `TIEST`) to canonical prospectus terms while replying in the user's language.
+- **Structured Admission Guides (2025)**: Built-in quick-reference guides for Degree Programs, Eligibility Criteria, Required Documents, Admission Procedures & Merit, Fee Structure & Refund Policy, and Bilingual FAQs.
+- **Security & Reliability Guardrails**: Prompt-injection & prompt-extraction screening, PII detection (CNIC, card numbers, passwords) with log redaction, input length validation, per-session sliding-window rate limiting, and graceful excerpt fallback on LLM outages.
+- **Responsive & Accessible Streamlit UI**: Desktop and mobile layouts, keyboard focus rings, bilingual suggested questions, copy-response buttons, conversation history, clear-chat control, and raw chunk inspection.
 
-### 2. Configure Your API Key
-Copy the example environment file and insert your Google AI Studio API key:
-```bash
-# On Windows PowerShell / CMD:
-copy .env.example .env
+---
 
-# On Linux / macOS:
-cp .env.example .env
-```
-Inside `.env`:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-CHAT_MODEL=gemini-3.5-flash-lite
-EMBED_MODEL=gemini-embedding-001
-```
+## System Architecture
 
-### 3. Verify Model Connection
-Confirm API key validity and SDK connection:
-```bash
-py test_connection.py
-```
+```mermaid
+flowchart TD
+    PDF["UGProspectus2025.pdf (122 pages) + OCR Text"] --> LOADER["Unified Page Loader & Garbled-Page Detector"]
+    LOADER --> OCR["Targeted Gemini Vision OCR (Rotated Tables)"]
+    OCR --> TABLES["Table-to-Row Converter & Fee Line Normalizer"]
+    TABLES --> CHUNKER["Structure-Aware Chunker + SHA-256 Deduplicator"]
+    CHUNKER --> VALIDATOR["Source Prospectus Validator"]
+    VALIDATOR --> BM25["Persistent BM25 Lexical Index"]
+    VALIDATOR --> VEC["Cached SQLite + NumPy Vector Store"]
 
-### 4. Build or Verify Vector Index
-The repository includes the cached verbatim OCR text (`.cache/pages/`) and vector database. To re-index or verify:
-```bash
-py ingest.py
-```
-
-### 5. Run Automated Benchmark Evaluation
-Run the automated evaluation harness against the competition's 6 benchmark questions (Fee structure, BCIT seats, Merit formula, CSE eligibility, Regular vs Self-Finance, and Crypto refusal):
-```bash
-py run_evaluation.py
-```
-
-### 6. Launch the Streamlit Chat Assistant
-Start the interactive UI on `http://localhost:8501`:
-```bash
-py -m streamlit run app.py
+    USER["User Query (English / Roman Urdu / Mixed)"] --> SEC["Security Guardrails: Validation, PII, Injection, Rate Limit"]
+    SEC --> NORM["Bilingual Language Detector & Glossary Expander"]
+    NORM --> HYBRID["Hybrid RRF Retriever (Dense + BM25) + Exact-Code Reranker"]
+    BM25 --> HYBRID
+    VEC --> HYBRID
+    HYBRID --> PROMPT["systemprompt.txt (Exact str.replace Context Injection)"]
+    PROMPT --> LLM["Resilient Gemini Client (Model Fallback + Retry)"]
+    LLM --> POST["Grounding Post-Check & Citation Verifier"]
+    POST --> UI["Responsive Streamlit UI + CLI (ask.py)"]
 ```
 
 ---
 
-## 🏛️ System Architecture
+## Screenshots
 
-1. **Extraction & OCR (`ocr_pipeline.py`):**
-   - 100% of the 122 scanned prospectus pages extracted verbatim at temperature 0 via Gemini Vision OCR.
-   - 241 tables converted to self-contained rows with repeated headers across multi-page table splits.
-2. **Vector Index & Storage (`vector_store.py` & `ingest.py`):**
-   - 349 structure-aware chunks embedded with `gemini-embedding-001` (3,072 dimensions).
-   - Stored in persistent local vector database (`chroma_db/vector_store.db`).
-3. **Retrieval Engine (`retrieve.py`):**
-   - Top-$k$ Cosine Similarity search with printed page mapping (`Printed Page = PDF Page - 7` for $p \ge 8$).
-4. **Inference Pipeline (`ask.py` & `systemprompt.txt`):**
-   - Strict `str.replace("{context}", ...)` context injection into `systemprompt.txt`.
-5. **UI & Styling (`app.py`):**
-   - Aesthetically refined organic theme: `#FEF9EB` warm beige background, `#304D6D` dusk blue text, `#A6BED4` cylindrical message bubbles, and drawer toggle.
+### Desktop View (`1280x900`)
+![Desktop UI](docs/screenshots/desktop_ui.png)
+
+### Mobile View (`430x900`)
+![Mobile UI](docs/screenshots/mobile_ui.png)
 
 ---
 
-## 📦 Deliverables & Repository Structure
+## Installation & Quick Start
 
-```text
-├── app.py                 # Streamlit chat interface with custom CSS styling
-├── ask.py                 # CLI inference pipeline using google-genai SDK
-├── retrieve.py            # Top-k vector retrieval with page offset mapping
-├── ingest.py              # Prospectus chunking and vector store builder
-├── vector_store.py        # Local vector database engine with cosine similarity
-├── ocr_pipeline.py        # Gemini Vision OCR pipeline for scanned PDF
-├── run_evaluation.py      # Automated benchmark evaluation suite
-├── test_connection.py     # Connection test script for Google AI Studio
-├── systemprompt.txt       # Unmodified official competition system prompt
-├── requirements.txt       # Reproducible dependency manifest
-├── DEFENSE.md             # 1-Minute oral defense script and technical specifications
-├── .env.example           # Environment template (API key placeholder)
-└── assets/                # UI icons and branding assets
+### 1. Prerequisites
+- Python 3.11 or 3.12+
+- A free-tier Google AI Studio API key (`GEMINI_API_KEY`) for dense embeddings and Gemini Flash generation (BM25 lexical search and all automated tests work offline without an API key).
+
+### 2. Clone & Install Dependencies
+```bash
+git clone https://github.com/connect-areeba/ned-prospectus-rag-bot.git
+cd ned-prospectus-rag-bot
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+pip install -e . --no-deps
 ```
+
+### 3. Configure Environment
+```bash
+copy .env.example .env   # Windows
+# cp .env.example .env   # Linux / macOS
+```
+Set `GEMINI_API_KEY` inside `.env`. Never commit `.env` or expose your key.
+
+### 4. Build the Hybrid Search Index
+```bash
+# Optional: re-OCR any rotated landscape table pages via Gemini Vision
+python ocr_pipeline.py --garbled-only
+
+# Build both BM25 lexical index and Gemini dense vector store
+python ingest.py
+
+# Or build the offline BM25 index only (zero API calls):
+python ingest.py --bm25-only
+```
+
+### 5. Launch the Assistant
+```bash
+# Interactive Streamlit Web UI (http://localhost:8501)
+streamlit run app.py
+
+# CLI Question Answering (English or Roman Urdu)
+python ask.py "What is the merit formula for undergraduate admissions?"
+python ask.py "BCIT ki admission aur semester fees kitni hai?"
+```
+
+---
+
+## RAG Evaluation Results
+
+Measured reproducibly against `eval/dataset.json` (**22 curated cases** covering English factual queries, Roman Urdu & mixed queries, ambiguous queries, and unanswerable/out-of-scope queries) using `python run_evaluation.py`:
+
+| Configuration | Page Hit@5 | MRR@5 | Keyword Cov | EN Hit@5 | Roman Urdu Hit@5 | OOD Detect | Ambiguity Detect | Mean Latency (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `baseline_raw_bm25` | 68.4% | 0.605 | 88.2% | 76.9% | 50.0% | 0.0% | 0.0% | 30.4 |
+| `upgraded_bilingual_bm25_rerank` | **94.7%** | **0.803** | **100.0%** | 92.3% | **100.0%** | **100.0%** | **100.0%** | 31.2 |
+| `baseline_dense_only` | 100.0% | 0.903 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 688.4 |
+| `upgraded_hybrid_rrf_rerank` | **100.0%** | **0.899** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | 499.7 |
+
+Full per-case results are saved in `eval/results/benchmark_summary.json` and `eval/results/benchmark_report.md`.
+
+---
+
+## Testing, Linting & CI
+
+```bash
+pip install -r requirements-dev.txt
+ruff check src tests app.py ask.py retrieve.py ingest.py run_evaluation.py ocr_pipeline.py
+pytest --cov=src/ned_assistant --cov-report=term-missing
+```
+
+GitHub Actions CI (`.github/workflows/ci.yml`) automatically runs `ruff` linting and the full unit, integration, retrieval regression, and end-to-end test suite on every push and pull request.
+
+---
+
+## Known Limitations
+
+- **Prospectus Year Scope**: Grounded strictly in the **NED Undergraduate Prospectus 2025**. Postgraduate (MS/PhD) admissions and future-year policy or fee revisions are not covered.
+- **Free-Tier Rate Limits**: Google AI Studio free-tier embedding quotas (30,000 tokens/minute) throttle full first-time vector indexing; `ingest.py` caches embeddings to `.cache/embeddings_cache.json` and backs off automatically.
+- **In-Memory Rate Limiter**: Per-session rate limiting is in-memory per process; multi-replica public deployments should back rate limiting with Redis or an API gateway.
+
+---
+
+## Deployment Notes
+
+For free-tier deployment (e.g., Streamlit Community Cloud):
+1. Push your verified branch and connect the repository in Streamlit Community Cloud.
+2. Set `GEMINI_API_KEY` (and optional `CHAT_MODEL`) in Streamlit Secrets — never commit `.env`.
+3. Run `python ingest.py --bm25-only` (or pre-populate `chroma_db/`) during startup if no persistent disk volume is attached.
