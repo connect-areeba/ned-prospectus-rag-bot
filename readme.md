@@ -1,6 +1,8 @@
 # NED Undergraduate Prospectus 2025 RAG Chatbot
 **Module 1: "The Engineer's Code" Competition**
 
+> **Unofficial Student-Built Assistant Disclaimer:** This project is an independent, unofficial student-built assistant grounded exclusively in the **NED Undergraduate Prospectus 2025**. It is not affiliated with or endorsed by NED University of Engineering & Technology. Always confirm current admission policies, fees, seat quotas, and dates with the official [NED Admissions Office](https://www.neduet.edu.pk/admission).
+
 An end-to-end grounded Retrieval-Augmented Generation (RAG) assistant for NED University of Engineering & Technology (Karachi, Pakistan). Designed to enforce strict grounding, preserve a calm and professional senior-student persona under prompt manipulation, and explicitly refuse out-of-scope inquiries.
 
 ---
@@ -101,3 +103,23 @@ py -m streamlit run app.py
 ├── .env.example           # Environment template (API key placeholder)
 └── assets/                # UI icons and branding assets
 ```
+
+---
+
+## 📚 Additional Documentation
+
+- [Installation Guide](docs/INSTALLATION.md)
+- [Environment & API Configuration](docs/CONFIGURATION.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [RAG Pipeline Explanation](docs/RAG_PIPELINE.md)
+- [Dataset & OCR Processing](docs/DATASET_AND_OCR.md)
+- [Retrieval & Evaluation Methodology](docs/RETRIEVAL_AND_EVALUATION.md)
+- [Example Questions & FAQ](docs/EXAMPLE_QUESTIONS_AND_FAQ.md)
+- [Troubleshooting Guide](docs/TROUBLESHOOTING.md)
+- [Known Limitations](docs/KNOWN_LIMITATIONS.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+- [Project Structure](docs/PROJECT_STRUCTURE.md)
+- [Dependency Documentation](docs/DEPENDENCIES.md)
+- [Developer Onboarding & Maintenance Checklist](docs/ONBOARDING.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
