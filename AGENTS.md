@@ -36,8 +36,9 @@ This file provides durable instructions and architectural conventions for AI age
 4. **Backward Compatibility**:
    - Preserve existing CLI entry points (`ask.py`, `retrieve.py`, `ingest.py`, `run_evaluation.py`, `test_retrieval.py`, `test_connection.py`) and `streamlit run app.py` while delegating core logic to modular `src/ned_assistant/` packages.
 5. **Code Quality & Testing**:
-   - Run `ruff check .` and `pytest` before committing changes.
-   - Write unit, integration, and regression tests for every new module and bug fix.
-   - Keep commits small, granular, verified, and formatted with Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`, `ci:`).
+   - Run `ruff check .` and `pytest --cov=src/ned_assistant` before committing changes (target `>= 95%` coverage).
+   - Never tune glossary or reranker weights against `eval/held_out_dataset.json` — keep it strictly held-out for unbiased generalization checks.
+   - Keep commits small, granular, verified, and formatted with Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`, `ci:`, `build:`, `perf:`).
+   - Always use the local GitHub noreply email (`232432650+connect-areeba@users.noreply.github.com`) for commits in this repository to respect GitHub email privacy (`GH007`).
 6. **Context Persistence**:
    - After every phase, update `CONTEXT.md`, `PLAN.md`, and (when durable rules change) `AGENTS.md` with completed tasks, commit hashes, test results, and remaining work.
