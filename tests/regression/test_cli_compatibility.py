@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import pytest
-
 import ask
 import ingest
+import pytest
 import retrieve
 import vector_store
 

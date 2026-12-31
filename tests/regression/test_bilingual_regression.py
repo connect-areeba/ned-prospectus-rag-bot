@@ -15,7 +15,7 @@ from ned_assistant.retrieval.normalizer import normalize_query
     [
         ("BCIT ki feesein kitnee hain?", "roman_urdu", ["fee", "computer science"]),
         ("NED mein daakhla ke liye kaghazat chahye", "roman_urdu", ["admission", "required documents"]),
-        ("TIEST campus ki admission fee kitni hai?", "mixed", ["thar institute", "fee"]),
+        ("What is the admission fee kitni hai for TIEST?", "mixed", ["thar institute", "fee"]),
         ("What is the eligiability for CSE?", "english", ["eligibility", "computer systems"]),
         ("Regular aur Self Finance mein kya farq hai?", "roman_urdu", ["difference", "self finance"]),
     ],
