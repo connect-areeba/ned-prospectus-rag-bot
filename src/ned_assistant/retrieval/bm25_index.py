@@ -35,7 +35,15 @@ class BM25Index:
         self._docs: list[str] = []
         self._metas: list[dict[str, Any]] = []
         self._bm25: BM25Okapi | None = None
+        self._loaded_mtime_ns: int = 0
         if self.index_path.exists():
+            self.load()
+
+    def _refresh_if_modified(self) -> None:
+        if not self.index_path.exists():
+            return
+        current_mtime = self.index_path.stat().st_mtime_ns
+        if current_mtime != self._loaded_mtime_ns:
             self.load()
 
     def count(self) -> int:
@@ -64,6 +72,7 @@ class BM25Index:
             "metadatas": self._metas,
         }
         self.index_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        self._loaded_mtime_ns = self.index_path.stat().st_mtime_ns
 
     def load(self) -> None:
         if not self.index_path.exists():
@@ -74,12 +83,14 @@ class BM25Index:
             documents=payload.get("documents", []),
             metadatas=payload.get("metadatas", []),
         )
+        self._loaded_mtime_ns = self.index_path.stat().st_mtime_ns
 
     def query(
         self,
         query_text: str,
         top_k: int = 5,
     ) -> list[tuple[str, str, dict[str, Any], float]]:
+        self._refresh_if_modified()
         if self._bm25 is None or not self._docs:
             return []
 

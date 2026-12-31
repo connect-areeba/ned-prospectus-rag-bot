@@ -22,6 +22,7 @@ class LocalVectorStore:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_db()
         self._cache_loaded = False
+        self._loaded_mtime_ns: int = 0
         self._ids: list[str] = []
         self._docs: list[str] = []
         self._metas: list[dict[str, Any]] = []
@@ -48,8 +49,12 @@ class LocalVectorStore:
         self._metas = []
         self._norm_matrix = None
 
+    def _current_mtime_ns(self) -> int:
+        return self.db_path.stat().st_mtime_ns if self.db_path.exists() else 0
+
     def _ensure_cache(self) -> None:
-        if self._cache_loaded:
+        current_mtime = self._current_mtime_ns()
+        if self._cache_loaded and current_mtime == self._loaded_mtime_ns:
             return
         with sqlite3.connect(self.db_path) as conn:
             rows = conn.execute(
@@ -75,6 +80,7 @@ class LocalVectorStore:
         else:
             self._norm_matrix = None
 
+        self._loaded_mtime_ns = current_mtime
         self._cache_loaded = True
 
     def count(self) -> int:
