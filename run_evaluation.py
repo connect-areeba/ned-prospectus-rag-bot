@@ -50,15 +50,23 @@ def main() -> None:
         help="Evaluate only offline BM25 baseline vs upgraded bilingual BM25+rerank.",
     )
     parser.add_argument(
+        "--held-out",
+        action="store_true",
+        help="Evaluate on the independent 24-case held-out dataset (`eval/held_out_dataset.json`).",
+    )
+    parser.add_argument(
         "--with-llm",
         action="store_true",
         help="Also run end-to-end Gemini LLM answers on the 6 spot-check queries.",
     )
     args = parser.parse_args()
 
+    dataset_path = Path("eval") / ("held_out_dataset.json" if args.held_out else "dataset.json")
+    output_dir = Path("eval") / ("results_held_out" if args.held_out else "results")
+
     summaries = run_retrieval_benchmark(
-        dataset_path=Path("eval") / "dataset.json",
-        output_dir=Path("eval") / "results",
+        dataset_path=dataset_path,
+        output_dir=output_dir,
         top_k=args.top_k,
         include_dense=not args.bm25_only,
     )
