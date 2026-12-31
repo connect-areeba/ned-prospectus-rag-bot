@@ -76,3 +76,12 @@ ned-prospectus-rag-bot/
 - **Phase 9 — RAG evaluation**: Curated evaluation dataset + reproducible metrics harness measuring baseline (dense/lexical) vs upgraded (hybrid + rerank + bilingual) performance.
 - **Phase 10 — Testing & optimization**: Comprehensive unit, integration, retrieval regression, and E2E tests; performance benchmarks; responsive UI verification; GitHub Actions CI.
 - **Phase 11 — Documentation & release readiness**: Professional `README.md` with Mermaid architecture diagrams, evaluation tables, desktop/mobile screenshots, deployment guide, limitations, and unofficial disclaimer.
+- **Phase 12A — Git privacy remediation**: Configure GitHub noreply email locally, back up dev branch, remediate author/committer emails on unpublished dev commits only, verify tree equality and zero secrets, push to `origin`.
+- **Phase 12B/12C — Advanced quality improvements**:
+  - Increase test coverage from 87% toward >=95% (`llm_client.py`, `pipeline.py`, `qa_engine.py`, `runner.py`, `language.py`, `loader.py`, `tables.py`, `hybrid.py`, `citations.py`, `grounding.py`).
+  - Document version management (`index_manifest.json`) & file-mtime automatic cache invalidation.
+  - Roman Urdu spelling/typo normalizer & offline heuristic multi-turn conversation resolver.
+  - Numeric claim grounding verifier & Gemini API circuit breaker.
+  - Independent 24-case held-out evaluation dataset (`eval/held_out_dataset.json`) + benchmark reporting.
+  - Startup health diagnostics (`ned_assistant.health`), UI accessibility enhancements, `.streamlit/config.toml`, and `Dockerfile`.
+- **Phase 12D — Final verification**: Complete test/lint/secret scan, dev vs held-out RAG comparison, desktop/mobile screenshots, and remote push.
