@@ -16,6 +16,7 @@ from ned_assistant.exceptions import (
     SecurityError,
 )
 from ned_assistant.generation.citations import SourceCitation, build_citations_from_chunks
+from ned_assistant.generation.conversation import resolve_followup_locally
 from ned_assistant.generation.grounding import (
     OFFICIAL_FALLBACK_REPLY,
     enforce_grounding_postcheck,
@@ -90,9 +91,9 @@ class NEDAdmissionAssistant:
         try:
             rewritten, _ = self.llm_client.generate(contents=prompt, temperature=0.0)
             cleaned = rewritten.strip().strip('"').strip("'")
-            return cleaned if cleaned else current_question
+            return cleaned if cleaned else resolve_followup_locally(chat_history, current_question)
         except Exception:
-            return current_question
+            return resolve_followup_locally(chat_history, current_question)
 
     def _build_offline_excerpt_fallback(
         self,

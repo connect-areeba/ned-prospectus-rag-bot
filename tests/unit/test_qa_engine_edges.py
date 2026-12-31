@@ -99,8 +99,8 @@ def test_qa_engine_rate_limit_invalid_empty_retrieval_and_multiturn(tmp_path: Pa
         retriever=empty_retriever,
         llm_client=_ScriptedLLM(fail=True),
     )
-    assert failing_assistant.rewrite_followup_query(history, "What about self finance?") == (
-        "What about self finance?"
-    )
+    fallback_rewritten = failing_assistant.rewrite_followup_query(history, "What about self finance?")
+    assert "Regular fee" in fallback_rewritten
+    assert "self finance" in fallback_rewritten.lower()
     offline_empty = failing_assistant._build_offline_excerpt_fallback([], "timeout")
     assert "temporarily unavailable" in offline_empty.lower()
