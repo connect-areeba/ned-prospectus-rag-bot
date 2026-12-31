@@ -7,17 +7,24 @@ from typing import Any
 
 from ned_assistant.config import Settings, get_settings
 from ned_assistant.exceptions import ConfigurationError, GenerationError
+from ned_assistant.generation.circuit_breaker import CircuitBreaker
 from ned_assistant.logging_utils import get_logger
 
 logger = get_logger("generation.llm_client")
 
 
 class GeminiClient:
-    """Centralized Gemini generation client with automatic model failover."""
+    """Centralized Gemini generation client with automatic model failover and circuit breaker."""
 
-    def __init__(self, settings: Settings | None = None, raw_client: Any | None = None) -> None:
+    def __init__(
+        self,
+        settings: Settings | None = None,
+        raw_client: Any | None = None,
+        circuit_breaker: CircuitBreaker | None = None,
+    ) -> None:
         self.settings = settings or get_settings()
         self._client = raw_client
+        self.circuit_breaker = circuit_breaker or CircuitBreaker()
 
     def _get_client(self) -> Any:
         if self._client is not None:
@@ -43,6 +50,11 @@ class GeminiClient:
         Generate text across `settings.ordered_chat_models` with transient retry.
         Returns `(response_text, model_used)`.
         """
+        if not self.circuit_breaker.allow_request():
+            raise GenerationError(
+                "Gemini API circuit breaker is open after repeated failures; using fallback."
+            )
+
         client = self._get_client()
         config: dict[str, Any] = {"temperature": temperature}
         if system_instruction:
@@ -59,6 +71,7 @@ class GeminiClient:
                     )
                     text = (getattr(res, "text", None) or "").strip()
                     if text:
+                        self.circuit_breaker.record_success()
                         return text, model_name
                 except Exception as exc:
                     last_err = exc
@@ -70,6 +83,7 @@ class GeminiClient:
                     logger.warning("Model %s failed (%s); trying next fallback.", model_name, exc)
                     break
 
+        self.circuit_breaker.record_failure()
         raise GenerationError(
             f"Unable to generate an answer across models {self.settings.ordered_chat_models}: {last_err}"
         ) from last_err
