@@ -43,15 +43,15 @@
 
 | Phase | Status | Summary | Verification |
 |---|---|---|---|
-| Phase 0 — Context recovery & audit | In Progress | Cloned repo, created dev branch, audited codebase/OCR/Git, wrote `AGENTS.md`, `CONTEXT.md`, `PLAN.md` | Pending commit |
-| Phase 1 — Engineering foundations | Pending | Package layout, Pydantic config, logging, error handling, ruff, pytest, dead-file cleanup | — |
-| Phase 2 — Document ingestion | Pending | Unified OCR/PDF loader, table parser, rotated-page recovery, deduplication, validation | — |
-| Phase 3 — Retrieval engine | Pending | Cached vector store, BM25 + dense hybrid RRF, query normalization, reranking, confidence gating | — |
-| Phase 4 — Answer generation | Pending | Grounded generator, structured citations, uncertainty & historical-policy disclaimers | — |
-| Phase 5 — Bilingual support | Pending | English, Roman Urdu, and code-switched query normalization & response grounding | — |
-| Phase 6 — Admission assistant features | Pending | Structured guides for programs, eligibility, documents, procedures, fees, FAQs, staleness notices | — |
-| Phase 7 — User interface | Pending | Responsive accessible Streamlit UI, citation cards, copy button, history, clear, error/loading states | — |
-| Phase 8 — Security & reliability | Pending | Prompt injection guard, PII filter, rate limiter, input validation, graceful degradation | — |
-| Phase 9 — RAG evaluation | Pending | Reproducible dataset (EN + Roman Urdu + ambiguous + unanswerable) & baseline vs upgraded metrics | — |
-| Phase 10 — Testing & optimization | Pending | Unit, integration, E2E, retrieval regression, UI verification, benchmarks, GitHub Actions CI | — |
-| Phase 11 — Documentation & release | Pending | README, architecture diagrams, screenshots, evaluation results, limitations, disclaimer | — |
+| Phase 0 — Context recovery & audit | Done | Cloned repo, created `feat/ned-admission-assistant-upgrade`, audited codebase/OCR/Git, wrote `AGENTS.md`, `CONTEXT.md`, `PLAN.md`, added baseline smoke tests (`6ae6f4d`..`40b0b7c`) | 4/4 baseline tests pass |
+| Phase 1 — Engineering foundations | Done | Removed dead files, hardened `.gitignore`, fixed `.env.example`, streamlined `requirements.txt` + `requirements-dev.txt`, added `pyproject.toml`, built `config.py`, `exceptions.py`, `logging_utils.py` (`73cc37d`..`72bc575`) | 16/16 tests pass, `ruff check` clean |
+| Phase 2 — Document ingestion | Done | Unified OCR/cache loader, garbled-page detection, thread-safe Vision OCR recovery of pages 80/81/86, table-to-row converter, structure-aware chunker + dedupe (313 chunks, 4 duplicates removed, 0 garbled pages), validator (`ddcea68`..`d9ea110`, `154c78e`) | 11/11 ingestion tests pass; validation passed |
+| Phase 3 — Retrieval engine | Done | Cached SQLite+NumPy `LocalVectorStore`, persistent `BM25Index`, `HybridRetriever` RRF + BM25 fallback, `normalizer.py`, `reranker.py`, calibrated weights (`88871bb`..`5c74eba`, `fe9b1e7`) | 100.0% Hybrid Hit@5, 0.899 MRR@5 |
+| Phase 4 — Answer generation | Done | `GeminiClient` with fallback/retry, structured `SourceCitation` cards & verifier, grounding post-check, `NEDAdmissionAssistant` with offline excerpt fallback (`92c958c`..`1002c80`) | 6/6 live LLM spot-checks grounded |
+| Phase 5 — Bilingual support | Done | Deterministic EN / Roman Urdu / mixed language detector + Roman Urdu & NED abbreviation glossary (`84dc4cb`, `34dce42`, `fe9b1e7`) | 100.0% Roman Urdu Hit@5 (both Hybrid & Offline BM25) |
+| Phase 6 — Admission assistant features | Done | Source-grounded guides for all 6 admission topics + bilingual suggested prompts + staleness/unofficial disclaimers (`53d4efc`) | 3/3 domain guide tests pass |
+| Phase 7 — User interface | Done | Responsive accessible Streamlit UI with citation cards, copy button, Admission Guides tab, mobile CSS overflow fix (`3420198`..`f41f6aa`) | Verified on Desktop (`1280x900`) & Mobile (`430x900`) |
+| Phase 8 — Security & reliability | Done | Prompt-injection guard, PII detector, input validation, sliding-window rate limiter, secret-redacting logger (`f63d2e1`, `4170dc9`) | 8/8 security tests pass |
+| Phase 9 — RAG evaluation | Done | 22-case bilingual/ambiguous/unanswerable dataset, metrics, 4-way benchmark runner & recorded reports (`73bc25a`..`48c8de2`, `2c47bc0`) | Real unfabricated metrics saved in `eval/results/` |
+| Phase 10 — Testing & optimization | Done | 66 automated tests (unit, integration, retrieval regression, E2E) at 87% coverage, <35ms offline retrieval latency, GitHub Actions CI (`fc54b7e`..`e18ec1e`) | 66/66 passed, `ruff` 0 errors |
+| Phase 11 — Documentation & release | Done | Updated `readme.md` with Mermaid architecture diagram, evaluation table, desktop/mobile screenshots, limitations, deployment guide, and unofficial disclaimer | Ready for review on dev branch |
