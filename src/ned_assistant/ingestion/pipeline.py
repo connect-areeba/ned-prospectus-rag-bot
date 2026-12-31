@@ -15,6 +15,7 @@ from ned_assistant.ingestion.chunker import (
     deduplicate_chunks,
 )
 from ned_assistant.ingestion.loader import load_prospectus_pages
+from ned_assistant.ingestion.manifest import build_manifest, save_manifest
 from ned_assistant.ingestion.models import DocumentChunk, IngestionValidationReport
 from ned_assistant.ingestion.tables import process_page_tables_and_text
 from ned_assistant.ingestion.validator import validate_ingestion
@@ -169,15 +170,28 @@ def run_ingestion_pipeline(
     bm25.save()
     logger.info("Saved BM25 index (%d chunks) to %s", len(chunks), cfg.bm25_index_path)
 
+    dense_built = False
     if build_dense and (client is not None or cfg.has_api_key):
         vectors = embed_chunks_batched(chunks, settings=cfg, client=client)
         store = LocalVectorStore(db_path=cfg.vector_db_path)
         store.reset()
         store.add(ids=ids, documents=documents, metadatas=metadatas, embeddings=vectors)
+        dense_built = True
         logger.info("Saved vector store (%d chunks) to %s", len(chunks), cfg.vector_db_path)
     elif build_dense:
         logger.warning(
             "Skipping dense embedding build because GEMINI_API_KEY is not configured; BM25 index is ready."
         )
+
+    manifest = build_manifest(
+        prospectus_year=cfg.prospectus_year,
+        source_path=cfg.ocr_txt_path,
+        embed_model=cfg.embed_model,
+        page_offset=cfg.page_offset,
+        page_count=report.total_pages,
+        chunk_count=len(chunks),
+        dense_indexed=dense_built,
+    )
+    save_manifest(manifest, cfg.manifest_path)
 
     return chunks, report

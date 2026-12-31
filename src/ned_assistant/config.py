@@ -103,6 +103,10 @@ class Settings(BaseSettings):
     def embeddings_cache_path(self) -> Path:
         return self.cache_dir / "embeddings_cache.json"
 
+    @property
+    def manifest_path(self) -> Path:
+        return self.bm25_index_path.parent / "index_manifest.json"
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
