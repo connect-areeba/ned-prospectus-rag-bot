@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 from typing import Any
@@ -77,7 +78,7 @@ def embed_chunks_batched(
         for start in range(0, len(pending_indices), batch_size):
             batch_idx = pending_indices[start : start + batch_size]
             batch_texts = [chunks[i].text for i in batch_idx]
-            retries = 4
+            retries = 6
             while retries > 0:
                 try:
                     res = client.models.embed_content(
@@ -96,8 +97,15 @@ def embed_chunks_batched(
                     retries -= 1
                     if retries == 0:
                         raise IngestionError(f"Failed embedding batch: {exc}") from exc
-                    wait = (4 - retries) * 3
-                    logger.warning("Embedding batch error (%s); retrying in %ss", exc, wait)
+                    err_str = str(exc)
+                    delay_match = re.search(r"retry in\s+(\d+(?:\.\d+)?)s", err_str, re.IGNORECASE)
+                    if delay_match:
+                        wait = min(65.0, float(delay_match.group(1)) + 2.0)
+                    elif "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                        wait = 32.0
+                    else:
+                        wait = (6 - retries) * 3.0
+                    logger.warning("Embedding batch error (%s); retrying in %.1fs", type(exc).__name__, wait)
                     time.sleep(wait)
 
     return [vec for vec in embeddings if vec is not None]
