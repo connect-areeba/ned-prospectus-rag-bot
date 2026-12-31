@@ -113,8 +113,8 @@ def rerank_chunks(
 
         final_score = (
             chunk.score
-            + (0.30 * term_coverage)
-            + (0.20 * section_overlap)
+            + (0.15 * term_coverage)
+            + (0.15 * section_overlap)
             + code_bonus
             + length_penalty
         )

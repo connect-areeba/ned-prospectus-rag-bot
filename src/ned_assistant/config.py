@@ -48,8 +48,8 @@ class Settings(BaseSettings):
 
     # Retrieval tuning
     top_k: int = Field(default=5, ge=1, le=20, alias="TOP_K")
-    hybrid_dense_weight: float = Field(default=0.6, ge=0.0, le=1.0, alias="HYBRID_DENSE_WEIGHT")
-    hybrid_bm25_weight: float = Field(default=0.4, ge=0.0, le=1.0, alias="HYBRID_BM25_WEIGHT")
+    hybrid_dense_weight: float = Field(default=0.7, ge=0.0, le=1.0, alias="HYBRID_DENSE_WEIGHT")
+    hybrid_bm25_weight: float = Field(default=0.3, ge=0.0, le=1.0, alias="HYBRID_BM25_WEIGHT")
     min_retrieval_score: float = Field(default=0.15, ge=0.0, le=1.0, alias="MIN_RETRIEVAL_SCORE")
 
     # Security & reliability
