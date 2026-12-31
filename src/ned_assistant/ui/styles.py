@@ -222,17 +222,33 @@ APP_CSS = """
 
     /* Mobile responsiveness */
     @media (max-width: 768px) {
-        .main .block-container {
+        html, body, [data-testid="stAppViewContainer"], .stApp {
+            overflow-x: hidden !important;
+        }
+        .main .block-container, [data-testid="stMainBlockContainer"] {
             padding-left: 0.75rem !important;
             padding-right: 0.75rem !important;
             padding-top: 0.9rem !important;
             padding-bottom: 6.5rem !important;
+            max-width: 100vw !important;
+            box-sizing: border-box !important;
+        }
+        .ned-header, .ned-disclaimer {
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            overflow-wrap: break-word !important;
+            word-wrap: break-word !important;
         }
         .ned-title {
-            font-size: 1.25rem !important;
+            font-size: 1.2rem !important;
+            letter-spacing: 0.03em !important;
         }
         .ned-subtitle {
-            font-size: 0.82rem !important;
+            font-size: 0.8rem !important;
+        }
+        .ned-badge {
+            font-size: 0.7rem !important;
+            padding: 2px 8px !important;
         }
         [data-testid="stChatMessageContent"] {
             padding: 0.8rem 1rem !important;
