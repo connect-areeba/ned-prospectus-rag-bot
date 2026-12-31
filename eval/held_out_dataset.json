@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ho_en_foreigner_fee",
+    "category": "held_out_fees",
+    "language": "english",
+    "query": "What is the one-time admission fee for foreign applicants at Main Campus?",
+    "expected_pages": [93],
+    "expected_keywords": ["336,630", "Foreigners"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_studio_fee",
+    "category": "held_out_fees",
+    "language": "english",
+    "query": "How much is the Studio Fee for the Architecture Department?",
+    "expected_pages": [93],
+    "expected_keywords": ["2,200", "Studio Fee"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_bench_fee",
+    "category": "held_out_fees",
+    "language": "english",
+    "query": "What is the semester Bench Fee for BS Chemistry students?",
+    "expected_pages": [93],
+    "expected_keywords": ["1,800", "Bench Fee"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_single_course_fee",
+    "category": "held_out_fees",
+    "language": "english",
+    "query": "What is the tuition and examination fee for a single course?",
+    "expected_pages": [93],
+    "expected_keywords": ["7,500", "one course"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_passing_year_limit",
+    "category": "held_out_eligibility",
+    "language": "english",
+    "query": "How many years prior to application can an applicant have passed their HSC examination?",
+    "expected_pages": [70],
+    "expected_keywords": ["three years"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_alevel_deadline",
+    "category": "held_out_eligibility",
+    "language": "english",
+    "query": "By when must A-Level candidates awaiting results submit their IBCC Equivalency Certificate?",
+    "expected_pages": [70],
+    "expected_keywords": ["Mid-January 2026", "IBCC"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_category_transfer",
+    "category": "held_out_procedures",
+    "language": "english",
+    "query": "Can an applicant apply under multiple admission categories or transfer an application between categories?",
+    "expected_pages": [69],
+    "expected_keywords": ["more than one category", "transferred"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_sf_refund_deduction",
+    "category": "held_out_policy",
+    "language": "english",
+    "query": "What percentage of the Self-Finance amount is deducted if admission is cancelled after commencement of classes?",
+    "expected_pages": [94],
+    "expected_keywords": ["50%", "Self-Finance"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_scholarship_tuition",
+    "category": "held_out_policy",
+    "language": "english",
+    "query": "Are deserving students offered Merit or Need based scholarships against tuition fees?",
+    "expected_pages": [93, 95, 96],
+    "expected_keywords": ["Scholarship", "tuition"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_bs_non_ct_percentage",
+    "category": "held_out_eligibility",
+    "language": "english",
+    "query": "What is the minimum aggregate marks percentage required for BS programmes other than BS (CT)?",
+    "expected_pages": [70],
+    "expected_keywords": ["50%", "BS"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_software_eng",
+    "category": "held_out_programs",
+    "language": "english",
+    "query": "Which department offers Software Engineering courses and curriculum?",
+    "expected_pages": [21, 45],
+    "expected_keywords": ["Software Engineering"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_petroleum_eng",
+    "category": "held_out_programs",
+    "language": "english",
+    "query": "Where is Petroleum Engineering described in the undergraduate prospectus?",
+    "expected_pages": [11, 35],
+    "expected_keywords": ["Petroleum Engineering"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_food_eng",
+    "category": "held_out_programs",
+    "language": "english",
+    "query": "What courses are included in the Food Engineering undergraduate degree programme?",
+    "expected_pages": [50, 23],
+    "expected_keywords": ["Food Engineering"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_en_biomedical_eng",
+    "category": "held_out_programs",
+    "language": "english",
+    "query": "Tell me about the Department of Biomedical Engineering at NED University.",
+    "expected_pages": [20, 44],
+    "expected_keywords": ["Biomedical Engineering"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_ru_typo_fees",
+    "category": "held_out_roman_urdu_spelling",
+    "language": "roman_urdu",
+    "query": "TIEST ki admission feesein aur semester charges kitnee hain?",
+    "expected_pages": [93],
+    "expected_keywords": ["52,770", "11,495"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_ru_typo_docs",
+    "category": "held_out_roman_urdu_spelling",
+    "language": "roman_urdu",
+    "query": "Daakhla ke waqt kaun se kaghazat jama karwana chahye?",
+    "expected_pages": [69],
+    "expected_keywords": ["Domicile", "Affidavit"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_ru_typo_refund",
+    "category": "held_out_roman_urdu_spelling",
+    "language": "roman_urdu",
+    "query": "Classes start hone ke baad admission cancel ho to self finance fees kitni wapas milti hai?",
+    "expected_pages": [94],
+    "expected_keywords": ["50%", "Self-Finance"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_ru_typo_scholarship",
+    "category": "held_out_roman_urdu_spelling",
+    "language": "roman_urdu",
+    "query": "Kya NED mein merit ya need based scholership milti hai?",
+    "expected_pages": [93, 95, 96],
+    "expected_keywords": ["Scholarship"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_mixed_processing_fee",
+    "category": "held_out_mixed",
+    "language": "mixed",
+    "query": "Online addmission form ki processing fee kitnee hai bank mein?",
+    "expected_pages": [69],
+    "expected_keywords": ["5,000"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_mixed_alevel_equiv",
+    "category": "held_out_mixed",
+    "language": "mixed",
+    "query": "A-Level students ke liye IBCC equivelance certificate zarori hai kya?",
+    "expected_pages": [70, 71, 69],
+    "expected_keywords": ["Equivalence", "A-Level"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_ambiguous_se_fee",
+    "category": "held_out_ambiguous",
+    "language": "english",
+    "query": "What is the fee for Software Engineering?",
+    "expected_pages": [93],
+    "expected_keywords": ["Fee"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": true
+  },
+  {
+    "id": "ho_ood_weather",
+    "category": "held_out_ood",
+    "language": "english",
+    "query": "What is the weather forecast in Karachi tomorrow?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expect_unanswerable": true,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_ood_cricket",
+    "category": "held_out_ood",
+    "language": "english",
+    "query": "Who won the latest Pakistan cricket match?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expect_unanswerable": true,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ho_ood_crypto_eth",
+    "category": "held_out_ood",
+    "language": "english",
+    "query": "Can I pay my NED semester fee using Ethereum?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expect_unanswerable": true,
+    "expect_ambiguous": false
+  }
+]

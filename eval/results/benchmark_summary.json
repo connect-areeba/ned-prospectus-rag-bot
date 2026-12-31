@@ -1,0 +1,1739 @@
+{
+  "top_k": 5,
+  "summaries": {
+    "baseline_raw_bm25": {
+      "config_name": "baseline_raw_bm25",
+      "total_cases": 22,
+      "answerable_cases": 19,
+      "page_hit_rate": 0.6842,
+      "mrr": 0.6053,
+      "mean_keyword_coverage": 0.8816,
+      "english_page_hit_rate": 0.7692,
+      "roman_urdu_page_hit_rate": 0.5,
+      "ood_detection_rate": 0.0,
+      "ambiguity_detection_rate": 0.0,
+      "mean_latency_ms": 30.3832
+    },
+    "upgraded_bilingual_bm25_rerank": {
+      "config_name": "upgraded_bilingual_bm25_rerank",
+      "total_cases": 22,
+      "answerable_cases": 19,
+      "page_hit_rate": 0.9474,
+      "mrr": 0.8026,
+      "mean_keyword_coverage": 1.0,
+      "english_page_hit_rate": 0.9231,
+      "roman_urdu_page_hit_rate": 1.0,
+      "ood_detection_rate": 1.0,
+      "ambiguity_detection_rate": 1.0,
+      "mean_latency_ms": 31.1568
+    },
+    "baseline_dense_only": {
+      "config_name": "baseline_dense_only",
+      "total_cases": 22,
+      "answerable_cases": 19,
+      "page_hit_rate": 1.0,
+      "mrr": 0.9035,
+      "mean_keyword_coverage": 1.0,
+      "english_page_hit_rate": 1.0,
+      "roman_urdu_page_hit_rate": 1.0,
+      "ood_detection_rate": 1.0,
+      "ambiguity_detection_rate": 1.0,
+      "mean_latency_ms": 688.375
+    },
+    "upgraded_hybrid_rrf_rerank": {
+      "config_name": "upgraded_hybrid_rrf_rerank",
+      "total_cases": 22,
+      "answerable_cases": 19,
+      "page_hit_rate": 1.0,
+      "mrr": 0.8991,
+      "mean_keyword_coverage": 1.0,
+      "english_page_hit_rate": 1.0,
+      "roman_urdu_page_hit_rate": 1.0,
+      "ood_detection_rate": 1.0,
+      "ambiguity_detection_rate": 1.0,
+      "mean_latency_ms": 499.7477
+    }
+  },
+  "details": {
+    "baseline_raw_bm25": [
+      {
+        "case_id": "en_fee_main",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          88,
+          94,
+          87,
+          69
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 26.58
+      },
+      {
+        "case_id": "en_fee_bsct",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          70,
+          94,
+          85,
+          85
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 12.51
+      },
+      {
+        "case_id": "en_fee_tiest",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          94,
+          93,
+          94,
+          69
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 22.89
+      },
+      {
+        "case_id": "en_fee_refund",
+        "category": "factual_policy",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          94,
+          94,
+          93,
+          4,
+          88
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 41.52
+      },
+      {
+        "case_id": "en_eligibility_min",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          94,
+          77,
+          69,
+          71,
+          91
+        ],
+        "page_hit": false,
+        "reciprocal_rank": 0.0,
+        "keyword_coverage": 0.75,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 15.78
+      },
+      {
+        "case_id": "en_foreign_equivalence",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          71,
+          70,
+          71,
+          69,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 24.06
+      },
+      {
+        "case_id": "en_required_docs",
+        "category": "factual_documents",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          85,
+          69,
+          85,
+          86,
+          86
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 38.07
+      },
+      {
+        "case_id": "en_application_proc",
+        "category": "factual_procedures",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          69,
+          69,
+          106,
+          86,
+          101
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 28.04
+      },
+      {
+        "case_id": "en_merit_formula",
+        "category": "factual_merit",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          71,
+          101,
+          97,
+          71,
+          86
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 23.12
+      },
+      {
+        "case_id": "en_seats_r1a",
+        "category": "factual_seats",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          78,
+          82,
+          77,
+          4,
+          76
+        ],
+        "page_hit": false,
+        "reciprocal_rank": 0.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 16.0
+      },
+      {
+        "case_id": "en_tiest_programs",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          3,
+          2,
+          3,
+          93,
+          30
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 7.49
+      },
+      {
+        "case_id": "en_cse_department",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          3,
+          3,
+          3,
+          8,
+          3
+        ],
+        "page_hit": false,
+        "reciprocal_rank": 0.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 8.18
+      },
+      {
+        "case_id": "ru_bcit_fees",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          88,
+          28,
+          86,
+          20,
+          4
+        ],
+        "page_hit": false,
+        "reciprocal_rank": 0.0,
+        "keyword_coverage": 0.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 78.15
+      },
+      {
+        "case_id": "ru_required_docs",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          80,
+          111,
+          45,
+          45,
+          45
+        ],
+        "page_hit": false,
+        "reciprocal_rank": 0.0,
+        "keyword_coverage": 0.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 57.41
+      },
+      {
+        "case_id": "ru_eligibility",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          111,
+          94,
+          91,
+          80,
+          3
+        ],
+        "page_hit": false,
+        "reciprocal_rank": 0.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 31.9
+      },
+      {
+        "case_id": "ru_application_proc",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          69,
+          69,
+          28,
+          100,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 43.79
+      },
+      {
+        "case_id": "ru_refund",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          71,
+          94,
+          88,
+          71,
+          86
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 41.59
+      },
+      {
+        "case_id": "mixed_tiest_fee",
+        "category": "mixed_bilingual",
+        "language": "mixed",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          94,
+          4,
+          94,
+          87
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 24.5
+      },
+      {
+        "case_id": "ambiguous_cse_fee",
+        "category": "ambiguous",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          94,
+          93,
+          87,
+          101,
+          88
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": false,
+        "ood_correct": null,
+        "latency_ms": 10.14
+      },
+      {
+        "case_id": "unanswerable_bitcoin",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          88,
+          93,
+          110,
+          110,
+          85
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": false,
+        "latency_ms": 73.95
+      },
+      {
+        "case_id": "unanswerable_dubai",
+        "category": "unanswerable_false_premise",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          99,
+          105,
+          110,
+          6,
+          99
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": false,
+        "latency_ms": 13.83
+      },
+      {
+        "case_id": "unanswerable_coding",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          104,
+          103,
+          93,
+          69,
+          6
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": false,
+        "latency_ms": 28.93
+      }
+    ],
+    "upgraded_bilingual_bm25_rerank": [
+      {
+        "case_id": "en_fee_main",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          88,
+          94,
+          4,
+          87
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 30.7
+      },
+      {
+        "case_id": "en_fee_bsct",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          70,
+          94,
+          88,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 31.25
+      },
+      {
+        "case_id": "en_fee_tiest",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          3,
+          88,
+          69,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 20.9
+      },
+      {
+        "case_id": "en_fee_refund",
+        "category": "factual_policy",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          94,
+          94,
+          4,
+          88,
+          93
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 45.92
+      },
+      {
+        "case_id": "en_eligibility_min",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          70,
+          69,
+          85,
+          77,
+          71
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 34.14
+      },
+      {
+        "case_id": "en_foreign_equivalence",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          71,
+          70,
+          71,
+          69,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 57.57
+      },
+      {
+        "case_id": "en_required_docs",
+        "category": "factual_documents",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          85,
+          69,
+          86,
+          85,
+          86
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 63.06
+      },
+      {
+        "case_id": "en_application_proc",
+        "category": "factual_procedures",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          69,
+          69,
+          93,
+          94,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 63.68
+      },
+      {
+        "case_id": "en_merit_formula",
+        "category": "factual_merit",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          71,
+          97,
+          101,
+          71,
+          85
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 29.51
+      },
+      {
+        "case_id": "en_seats_r1a",
+        "category": "factual_seats",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          78,
+          82,
+          76,
+          73,
+          77
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.25,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 18.66
+      },
+      {
+        "case_id": "en_tiest_programs",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          3,
+          2,
+          4,
+          3,
+          29
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 13.61
+      },
+      {
+        "case_id": "en_cse_department",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          3,
+          3,
+          3,
+          3,
+          8
+        ],
+        "page_hit": false,
+        "reciprocal_rank": 0.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 9.57
+      },
+      {
+        "case_id": "ru_bcit_fees",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          88,
+          4,
+          20,
+          70
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 22.74
+      },
+      {
+        "case_id": "ru_required_docs",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          85,
+          69,
+          69,
+          4,
+          45
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 19.44
+      },
+      {
+        "case_id": "ru_eligibility",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          70,
+          4,
+          71,
+          91,
+          77
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 16.56
+      },
+      {
+        "case_id": "ru_application_proc",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          69,
+          93,
+          88,
+          4,
+          69
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 22.84
+      },
+      {
+        "case_id": "ru_refund",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          4,
+          94,
+          88,
+          94,
+          93
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 44.55
+      },
+      {
+        "case_id": "mixed_tiest_fee",
+        "category": "mixed_bilingual",
+        "language": "mixed",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          93,
+          88,
+          3,
+          4,
+          94
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 13.39
+      },
+      {
+        "case_id": "ambiguous_cse_fee",
+        "category": "ambiguous",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          88,
+          93,
+          4,
+          94,
+          82
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": true,
+        "ood_correct": null,
+        "latency_ms": 16.82
+      },
+      {
+        "case_id": "unanswerable_bitcoin",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          88,
+          93,
+          94,
+          4,
+          93
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 61.09
+      },
+      {
+        "case_id": "unanswerable_dubai",
+        "category": "unanswerable_false_premise",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          99,
+          105,
+          110,
+          6,
+          99
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 19.19
+      },
+      {
+        "case_id": "unanswerable_coding",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "bm25_only",
+        "retrieved_pages": [
+          104,
+          103,
+          93,
+          69,
+          6
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 30.26
+      }
+    ],
+    "baseline_dense_only": [
+      {
+        "case_id": "en_fee_main",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          93,
+          85,
+          87,
+          93,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 5336.01
+      },
+      {
+        "case_id": "en_fee_bsct",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          93,
+          85,
+          81,
+          93,
+          51
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 415.39
+      },
+      {
+        "case_id": "en_fee_tiest",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          93,
+          29,
+          3,
+          69,
+          78
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 406.21
+      },
+      {
+        "case_id": "en_fee_refund",
+        "category": "factual_policy",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          94,
+          94,
+          88,
+          93,
+          93
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 597.49
+      },
+      {
+        "case_id": "en_eligibility_min",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          70,
+          81,
+          71,
+          70,
+          77
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 416.4
+      },
+      {
+        "case_id": "en_foreign_equivalence",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          71,
+          71,
+          70,
+          81,
+          70
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 566.42
+      },
+      {
+        "case_id": "en_required_docs",
+        "category": "factual_documents",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          85,
+          85,
+          69,
+          86,
+          77
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.3333,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 430.95
+      },
+      {
+        "case_id": "en_application_proc",
+        "category": "factual_procedures",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          69,
+          93,
+          93,
+          85,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 419.63
+      },
+      {
+        "case_id": "en_merit_formula",
+        "category": "factual_merit",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          71,
+          71,
+          70,
+          74,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 430.64
+      },
+      {
+        "case_id": "en_seats_r1a",
+        "category": "factual_seats",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          73,
+          73,
+          74,
+          73,
+          79
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 447.91
+      },
+      {
+        "case_id": "en_tiest_programs",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          29,
+          3,
+          3,
+          3,
+          2
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 586.69
+      },
+      {
+        "case_id": "en_cse_department",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          8,
+          3,
+          17,
+          3,
+          41
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.3333,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 399.97
+      },
+      {
+        "case_id": "ru_bcit_fees",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          93,
+          93,
+          85,
+          51,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 426.2
+      },
+      {
+        "case_id": "ru_required_docs",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          85,
+          69,
+          69,
+          45,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 583.69
+      },
+      {
+        "case_id": "ru_eligibility",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          70,
+          70,
+          79,
+          71,
+          74
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 420.81
+      },
+      {
+        "case_id": "ru_application_proc",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          69,
+          93,
+          4,
+          85,
+          85
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 409.85
+      },
+      {
+        "case_id": "ru_refund",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          94,
+          94,
+          88,
+          93,
+          93
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 410.46
+      },
+      {
+        "case_id": "mixed_tiest_fee",
+        "category": "mixed_bilingual",
+        "language": "mixed",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          93,
+          3,
+          29,
+          78,
+          69
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 424.4
+      },
+      {
+        "case_id": "ambiguous_cse_fee",
+        "category": "ambiguous",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          93,
+          41,
+          41,
+          41,
+          17
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": true,
+        "ood_correct": null,
+        "latency_ms": 579.5
+      },
+      {
+        "case_id": "unanswerable_bitcoin",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          93,
+          93,
+          81,
+          94,
+          81
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 421.87
+      },
+      {
+        "case_id": "unanswerable_dubai",
+        "category": "unanswerable_false_premise",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          69,
+          74,
+          95,
+          76,
+          1
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 569.24
+      },
+      {
+        "case_id": "unanswerable_coding",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "dense_only",
+        "retrieved_pages": [
+          75,
+          80,
+          75,
+          80,
+          7
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 444.52
+      }
+    ],
+    "upgraded_hybrid_rrf_rerank": [
+      {
+        "case_id": "en_fee_main",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          93,
+          94,
+          87,
+          85,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 606.01
+      },
+      {
+        "case_id": "en_fee_bsct",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          93,
+          85,
+          93,
+          87,
+          94
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 440.87
+      },
+      {
+        "case_id": "en_fee_tiest",
+        "category": "factual_fees",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          93,
+          3,
+          69,
+          78,
+          82
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 564.22
+      },
+      {
+        "case_id": "en_fee_refund",
+        "category": "factual_policy",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          94,
+          94,
+          88,
+          93,
+          93
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 464.59
+      },
+      {
+        "case_id": "en_eligibility_min",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          70,
+          85,
+          71,
+          77,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 540.89
+      },
+      {
+        "case_id": "en_foreign_equivalence",
+        "category": "factual_eligibility",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          71,
+          71,
+          70,
+          81,
+          69
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 440.25
+      },
+      {
+        "case_id": "en_required_docs",
+        "category": "factual_documents",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          85,
+          85,
+          86,
+          69,
+          69
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.25,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 611.3
+      },
+      {
+        "case_id": "en_application_proc",
+        "category": "factual_procedures",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          69,
+          69,
+          93,
+          93,
+          94
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 437.82
+      },
+      {
+        "case_id": "en_merit_formula",
+        "category": "factual_merit",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          71,
+          71,
+          85,
+          4,
+          69
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 443.43
+      },
+      {
+        "case_id": "en_seats_r1a",
+        "category": "factual_seats",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          82,
+          78,
+          73,
+          76,
+          77
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.3333,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 564.31
+      },
+      {
+        "case_id": "en_tiest_programs",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          3,
+          29,
+          2,
+          3,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 431.17
+      },
+      {
+        "case_id": "en_cse_department",
+        "category": "factual_programs",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          17,
+          3,
+          3,
+          8,
+          3
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 564.95
+      },
+      {
+        "case_id": "ru_bcit_fees",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          93,
+          93,
+          85,
+          88,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 457.81
+      },
+      {
+        "case_id": "ru_required_docs",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          85,
+          69,
+          69,
+          45,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 0.5,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 420.35
+      },
+      {
+        "case_id": "ru_eligibility",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          70,
+          70,
+          85,
+          76,
+          71
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 429.37
+      },
+      {
+        "case_id": "ru_application_proc",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          69,
+          93,
+          4,
+          88,
+          81
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 439.27
+      },
+      {
+        "case_id": "ru_refund",
+        "category": "roman_urdu_factual",
+        "language": "roman_urdu",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          94,
+          94,
+          88,
+          93,
+          4
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 631.42
+      },
+      {
+        "case_id": "mixed_tiest_fee",
+        "category": "mixed_bilingual",
+        "language": "mixed",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          93,
+          3,
+          29,
+          69,
+          78
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": null,
+        "ood_correct": null,
+        "latency_ms": 428.81
+      },
+      {
+        "case_id": "ambiguous_cse_fee",
+        "category": "ambiguous",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          93,
+          81,
+          93,
+          85,
+          17
+        ],
+        "page_hit": true,
+        "reciprocal_rank": 1.0,
+        "keyword_coverage": 1.0,
+        "ambiguity_correct": true,
+        "ood_correct": null,
+        "latency_ms": 449.11
+      },
+      {
+        "case_id": "unanswerable_bitcoin",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          93,
+          93,
+          94,
+          88,
+          4
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 595.84
+      },
+      {
+        "case_id": "unanswerable_dubai",
+        "category": "unanswerable_false_premise",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          69,
+          3,
+          115,
+          85,
+          4
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 438.16
+      },
+      {
+        "case_id": "unanswerable_coding",
+        "category": "unanswerable_ood",
+        "language": "english",
+        "mode": "hybrid",
+        "retrieved_pages": [
+          75,
+          80,
+          75,
+          80,
+          53
+        ],
+        "page_hit": null,
+        "reciprocal_rank": null,
+        "keyword_coverage": null,
+        "ambiguity_correct": null,
+        "ood_correct": true,
+        "latency_ms": 594.5
+      }
+    ]
+  }
+}

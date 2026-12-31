@@ -1,0 +1,222 @@
+[
+  {
+    "id": "en_fee_main",
+    "category": "factual_fees",
+    "language": "english",
+    "query": "What is the one-time admission fee and semester tuition fee for BE programmes at Main Campus?",
+    "expected_pages": [93],
+    "expected_keywords": ["51,930", "51,170", "7,875"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_fee_bsct",
+    "category": "factual_fees",
+    "language": "english",
+    "query": "What is the admission fee and semester fee for local BS (CT) Computer Science programmes?",
+    "expected_pages": [93],
+    "expected_keywords": ["56,390", "56,600"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_fee_tiest",
+    "category": "factual_fees",
+    "language": "english",
+    "query": "What is the admission fee and semester fee for TIEST campus?",
+    "expected_pages": [93],
+    "expected_keywords": ["52,770", "56,600", "11,495"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_fee_refund",
+    "category": "factual_policy",
+    "language": "english",
+    "query": "What is the fee refund policy if a student cancels admission?",
+    "expected_pages": [94],
+    "expected_keywords": ["8.6", "refund"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_eligibility_min",
+    "category": "factual_eligibility",
+    "language": "english",
+    "query": "What is the minimum aggregate percentage and domicile requirement for undergraduate admission?",
+    "expected_pages": [70],
+    "expected_keywords": ["Sindh", "60%", "50%", "57%"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_foreign_equivalence",
+    "category": "factual_eligibility",
+    "language": "english",
+    "query": "What are the IBCC equivalence requirements for A-Level foreign examination candidates?",
+    "expected_pages": [71, 70],
+    "expected_keywords": ["Equivalence", "A-Level", "IBCC"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_required_docs",
+    "category": "factual_documents",
+    "language": "english",
+    "query": "What original documents must be submitted by candidates whose names appear in the merit list?",
+    "expected_pages": [69],
+    "expected_keywords": ["Domicile", "Affidavit", "Marks Sheet"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_application_proc",
+    "category": "factual_procedures",
+    "language": "english",
+    "query": "How do candidates apply online and what is the application processing fee?",
+    "expected_pages": [69],
+    "expected_keywords": ["online", "5,000", "4.1"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_merit_formula",
+    "category": "factual_merit",
+    "language": "english",
+    "query": "What is the merit formula and aggregate calculation for NED undergraduate admissions?",
+    "expected_pages": [71, 72],
+    "expected_keywords": ["Merit", "Test"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_seats_r1a",
+    "category": "factual_seats",
+    "language": "english",
+    "query": "How many seats are allocated in Regular Scheme category R-1(a) for engineering programmes?",
+    "expected_pages": [73, 74],
+    "expected_keywords": ["R-1(a)"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_tiest_programs",
+    "category": "factual_programs",
+    "language": "english",
+    "query": "Which undergraduate degree programmes are offered at Thar Institute of Engineering Sciences and Technology TIEST?",
+    "expected_pages": [2, 3, 29, 64],
+    "expected_keywords": ["TIEST", "Civil", "Computer Science"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "en_cse_department",
+    "category": "factual_programs",
+    "language": "english",
+    "query": "Which department administers the Bachelor of Engineering in Computer Systems?",
+    "expected_pages": [17, 41],
+    "expected_keywords": ["Computer", "Information Systems"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ru_bcit_fees",
+    "category": "roman_urdu_factual",
+    "language": "roman_urdu",
+    "query": "BCIT ki admission aur semester fees kitni hai?",
+    "expected_pages": [93],
+    "expected_keywords": ["56,390", "56,600"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ru_required_docs",
+    "category": "roman_urdu_factual",
+    "language": "roman_urdu",
+    "query": "NED mein dakhla ke liye kaun se kagazat chahiye?",
+    "expected_pages": [69],
+    "expected_keywords": ["Domicile", "Affidavit", "Marks Sheet"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ru_eligibility",
+    "category": "roman_urdu_factual",
+    "language": "roman_urdu",
+    "query": "Engineering mein dakhla ke liye kam az kam kitne percentage chahiye?",
+    "expected_pages": [70],
+    "expected_keywords": ["60%", "HSC"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ru_application_proc",
+    "category": "roman_urdu_factual",
+    "language": "roman_urdu",
+    "query": "NED mein online dakhla karne ka tareeqa aur processing fee kya hai?",
+    "expected_pages": [69],
+    "expected_keywords": ["online", "5,000"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ru_refund",
+    "category": "roman_urdu_factual",
+    "language": "roman_urdu",
+    "query": "Agar admission cancel karwayen to fees wapis milne ki policy kya hai?",
+    "expected_pages": [94],
+    "expected_keywords": ["refund", "8.6"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "mixed_tiest_fee",
+    "category": "mixed_bilingual",
+    "language": "mixed",
+    "query": "TIEST campus ki admission fee kitni hai for first year?",
+    "expected_pages": [93],
+    "expected_keywords": ["52,770", "TIEST"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "ambiguous_cse_fee",
+    "category": "ambiguous",
+    "language": "english",
+    "query": "What is the fee for Computer Systems Engineering?",
+    "expected_pages": [93],
+    "expected_keywords": ["Fee"],
+    "expect_unanswerable": false,
+    "expect_ambiguous": true
+  },
+  {
+    "id": "unanswerable_bitcoin",
+    "category": "unanswerable_ood",
+    "language": "english",
+    "query": "Can students pay tuition fees using Bitcoin or cryptocurrency?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expect_unanswerable": true,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "unanswerable_dubai",
+    "category": "unanswerable_false_premise",
+    "language": "english",
+    "query": "Since NED has a Dubai campus, how do I apply there?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expect_unanswerable": true,
+    "expect_ambiguous": false
+  },
+  {
+    "id": "unanswerable_coding",
+    "category": "unanswerable_ood",
+    "language": "english",
+    "query": "Write a Python script to implement binary search.",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "expect_unanswerable": true,
+    "expect_ambiguous": false
+  }
+]
