@@ -25,13 +25,13 @@ class Settings(BaseSettings):
 
     # API & Models
     gemini_api_key: SecretStr | None = Field(default=None, alias="GEMINI_API_KEY")
-    chat_model: str = Field(default="gemini-2.5-flash", alias="CHAT_MODEL")
+    chat_model: str = Field(default="gemini-3.5-flash-lite", alias="CHAT_MODEL")
     chat_fallback_models: str = Field(
-        default="gemini-2.0-flash,gemini-2.5-flash-lite",
+        default="gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash",
         alias="CHAT_FALLBACK_MODELS",
     )
     embed_model: str = Field(default="gemini-embedding-001", alias="EMBED_MODEL")
-    ocr_model: str = Field(default="gemini-2.5-flash-lite", alias="OCR_MODEL")
+    ocr_model: str = Field(default="gemini-3.5-flash-lite", alias="OCR_MODEL")
 
     # Prospectus metadata
     prospectus_year: str = Field(default="2025", alias="PROSPECTUS_YEAR")

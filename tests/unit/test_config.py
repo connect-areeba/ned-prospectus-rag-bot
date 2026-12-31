@@ -14,7 +14,7 @@ def test_settings_defaults_without_api_key(monkeypatch):
     settings = Settings(_env_file=None)
     assert settings.has_api_key is False
     assert settings.get_api_key_or_none() is None
-    assert settings.chat_model == "gemini-2.5-flash"
+    assert settings.chat_model == "gemini-3.5-flash-lite"
     assert settings.embed_model == "gemini-embedding-001"
     assert settings.prospectus_year == "2025"
     assert settings.page_offset == 7
