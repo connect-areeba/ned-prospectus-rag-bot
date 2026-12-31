@@ -27,10 +27,20 @@ from ned_assistant.logging_utils import get_logger  # noqa: E402
 logger = get_logger("ocr_pipeline")
 
 
+def _render_page_jpeg(doc: pypdfium2.PdfDocument, page_idx: int) -> bytes:
+    """Render a single PDF page to JPEG bytes (must run on the thread that owns `doc`)."""
+    page = doc[page_idx]
+    pil_img = page.render(scale=1.4).to_pil()
+    buf = io.BytesIO()
+    pil_img.save(buf, format="JPEG", quality=85)
+    return buf.getvalue()
+
+
 def ocr_single_page(
     page_idx: int,
     client: genai.Client,
-    doc: pypdfium2.PdfDocument,
+    img_bytes: bytes | None = None,
+    doc: pypdfium2.PdfDocument | None = None,
     force: bool = False,
 ) -> dict:
     """Transcribe one PDF page verbatim at temperature 0 and persist to .cache/pages/."""
@@ -50,11 +60,10 @@ def ocr_single_page(
         except Exception:
             pass
 
-    page = doc[page_idx]
-    pil_img = page.render(scale=1.4).to_pil()
-    buf = io.BytesIO()
-    pil_img.save(buf, format="JPEG", quality=85)
-    img_bytes = buf.getvalue()
+    if img_bytes is None:
+        if doc is None:
+            raise ValueError("Either img_bytes or doc must be provided.")
+        img_bytes = _render_page_jpeg(doc, page_idx)
 
     prompt = (
         "You are an expert OCR transcription engine. Transcribe this page from the "
@@ -109,9 +118,15 @@ def run_ocr_for_pages(page_numbers: list[int], num_workers: int = 2, force: bool
     valid_pages = [p for p in page_numbers if 1 <= p <= len(doc)]
     logger.info("Running Vision OCR on %d pages: %s", len(valid_pages), valid_pages)
 
+    # Render PDF pages sequentially on the main thread because pypdfium2 is not thread-safe.
+    rendered_pages: dict[int, bytes] = {
+        p: _render_page_jpeg(doc, p - 1) for p in valid_pages
+    }
+    doc.close()
+
     with ThreadPoolExecutor(max_workers=num_workers) as executor:
         futures = {
-            executor.submit(ocr_single_page, p - 1, client, doc, force): p
+            executor.submit(ocr_single_page, p - 1, client, rendered_pages[p], None, force): p
             for p in valid_pages
         }
         for future in as_completed(futures):
