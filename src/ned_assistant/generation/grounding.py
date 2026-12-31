@@ -5,7 +5,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from ned_assistant.generation.citations import verify_citations_against_chunks
+from ned_assistant.generation.citations import (
+    verify_citations_against_chunks,
+    verify_numeric_claims_against_chunks,
+)
 from ned_assistant.retrieval.reranker import RetrievedChunk
 
 OFFICIAL_FALLBACK_REPLY = (
@@ -57,10 +60,14 @@ def enforce_grounding_postcheck(
     if not final_answer:
         return OFFICIAL_FALLBACK_REPLY, ["empty_model_response"]
 
-    # 1. Check for ungrounded page citations
+    # 1. Check for ungrounded page citations and unverified numeric figures
     unverified_pages = verify_citations_against_chunks(final_answer, chunks)
     if unverified_pages:
         warnings.append(f"unverified_page_citations:{unverified_pages}")
+
+    unverified_numbers = verify_numeric_claims_against_chunks(final_answer, chunks)
+    if unverified_numbers:
+        warnings.append(f"unverified_numeric_claims:{unverified_numbers}")
 
     # 2. Ensure admissions-office disclaimer is present on quantitative/policy answers
     is_fallback = "couldn't find that in the ned undergraduate prospectus" in final_answer.lower()

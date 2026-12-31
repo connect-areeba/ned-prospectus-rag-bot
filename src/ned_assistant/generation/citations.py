@@ -12,6 +12,8 @@ _PAGE_CITE_RE = re.compile(
     r"(?:\b(?:p|pp)\.?\s*(\d+)(?:\s*[-–]\s*(\d+))?|\bPage\s+(\d+))",
     re.IGNORECASE,
 )
+_CURRENCY_AMOUNT_RE = re.compile(r"(?:Rs\.?|US\$)\s*([\d,]+)", re.IGNORECASE)
+_PERCENT_RE = re.compile(r"\b(\d{1,3}(?:\.\d+)?)\s*%")
 
 
 class SourceCitation(BaseModel):
@@ -90,3 +92,36 @@ def verify_citations_against_chunks(
         valid_pages.add(chunk.printed_page)
         valid_pages.add(chunk.pdf_page)
     return [page for page in cited if page not in valid_pages]
+
+
+def verify_numeric_claims_against_chunks(
+    answer_text: str,
+    chunks: list[RetrievedChunk],
+) -> list[str]:
+    """
+    Verify that currency amounts (Rs. X) and percentages (X%) stated in `answer_text`
+    appear in the retrieved prospectus chunks. Returns unverified figures.
+    """
+    if not chunks:
+        return []
+    corpus_normalized = "\n".join(c.text for c in chunks).replace(",", "").lower()
+
+    unverified: list[str] = []
+    seen: set[str] = set()
+
+    for match in _CURRENCY_AMOUNT_RE.finditer(answer_text):
+        raw_num = match.group(1)
+        clean_num = raw_num.replace(",", "")
+        token = f"Rs.{raw_num}"
+        if clean_num not in corpus_normalized and token not in seen:
+            seen.add(token)
+            unverified.append(token)
+
+    for match in _PERCENT_RE.finditer(answer_text):
+        pct = match.group(1)
+        token = f"{pct}%"
+        if f"{pct}%" not in corpus_normalized and f"{pct} %" not in corpus_normalized and token not in seen:
+            seen.add(token)
+            unverified.append(token)
+
+    return unverified
