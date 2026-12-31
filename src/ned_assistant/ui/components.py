@@ -10,10 +10,11 @@ from ned_assistant.generation.citations import SourceCitation
 
 
 def render_header_html(prospectus_year: str = "2025", retrieval_badge: str = "Hybrid RAG") -> str:
-    """Render semantic page header with prospectus year and bilingual capability badges."""
+    """Render semantic page header with skip-to-content link, prospectus year, and capability badges."""
     year = html.escape(prospectus_year)
     badge = html.escape(retrieval_badge)
     return (
+        '<a href="#ned-main-content" class="ned-skip-link">Skip to chat assistant</a>'
         '<header class="ned-header" role="banner">'
         '<h1 class="ned-title">NED AI Admission Assistant</h1>'
         '<p class="ned-subtitle">'
@@ -25,6 +26,7 @@ def render_header_html(prospectus_year: str = "2025", retrieval_badge: str = "Hy
         '<span class="ned-badge">Page-Cited Answers</span>'
         "</div>"
         "</header>"
+        '<div id="ned-main-content" tabindex="-1"></div>'
     )
 
 

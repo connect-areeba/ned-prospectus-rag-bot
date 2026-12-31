@@ -30,7 +30,26 @@ APP_CSS = """
         margin: 0 auto !important;
     }
 
-    /* Accessible keyboard focus ring */
+    /* Accessible skip-to-content link & keyboard focus ring */
+    .ned-skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: #304D6D;
+        color: #FFFFFF !important;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        z-index: 9999;
+        text-decoration: none;
+    }
+
+    .ned-skip-link:focus {
+        left: 12px;
+        top: 12px;
+    }
+
     button:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible {
         outline: 3px solid #304D6D !important;
         outline-offset: 2px !important;

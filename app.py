@@ -25,6 +25,7 @@ from ned_assistant.domain.guides import (  # noqa: E402
 )
 from ned_assistant.generation.citations import SourceCitation  # noqa: E402
 from ned_assistant.generation.qa_engine import NEDAdmissionAssistant  # noqa: E402
+from ned_assistant.health import check_system_health  # noqa: E402
 from ned_assistant.ui.components import (  # noqa: E402
     render_citation_cards_html,
     render_copy_button_html,
@@ -60,9 +61,13 @@ def get_assistant_instance() -> NEDAdmissionAssistant:
 
 def _render_sidebar(assistant: NEDAdmissionAssistant) -> bool:
     settings = assistant.settings
-    bm25_count = assistant.retriever.bm25_index.count()
-    vec_count = assistant.retriever.vector_store.count()
-    mode_label = "Hybrid (Vector + BM25)" if vec_count > 0 and bm25_count > 0 else "BM25 Lexical"
+    health = check_system_health(settings)
+    mode_label = (
+        "Hybrid (Vector + BM25)"
+        if health.vector_chunks > 0 and health.bm25_chunks > 0
+        else "BM25 Lexical"
+    )
+    status_label = health.status.capitalize()
 
     with st.sidebar:
         st.markdown(
@@ -74,8 +79,9 @@ def _render_sidebar(assistant: NEDAdmissionAssistant) -> bool:
         st.markdown(
             f"<div style='background:#FFFFFF;border:1.5px solid #A6BED4;border-radius:14px;"
             f"padding:0.85rem;margin-bottom:1rem;font-size:0.82rem;'>"
+            f"<strong>Health:</strong> {status_label}<br/>"
             f"<strong>Retrieval Mode:</strong> {mode_label}<br/>"
-            f"<strong>Indexed Chunks:</strong> {max(bm25_count, vec_count)}<br/>"
+            f"<strong>Indexed Chunks:</strong> {max(health.bm25_chunks, health.vector_chunks)}<br/>"
             f"<strong>Languages:</strong> English &amp; Roman Urdu"
             f"</div>",
             unsafe_allow_html=True,
